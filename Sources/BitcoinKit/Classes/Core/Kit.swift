@@ -36,8 +36,8 @@ public class Kit: AbstractKit {
         let network = networkType.network
         let logger = logger ?? Logger(minLogLevel: .verbose)
         let databaseFilePath = try DirectoryHelper.directoryURL(for: Kit.name).appendingPathComponent(Kit.databaseFileName(walletId: walletId, networkType: networkType, purpose: purpose, syncMode: syncMode)).path
-        let storage = GrdbStorage(databaseFilePath: databaseFilePath)
-        let checkpoint = Checkpoint.resolveCheckpoint(network: network, syncMode: syncMode, storage: storage)
+        let storage = try GrdbStorage(databaseFilePath: databaseFilePath)
+        let checkpoint = try Checkpoint.resolveCheckpoint(network: network, syncMode: syncMode, storage: storage)
         let apiSyncStateManager = ApiSyncStateManager(storage: storage, restoreFromApi: network.syncableFromApi && syncMode != BitcoinCore.SyncMode.full)
 
         let apiTransactionProvider: IApiTransactionProvider?
